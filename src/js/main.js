@@ -170,7 +170,7 @@ function holdWhileAttended(swiper, container) {
     if (leaves(event)) swiper.autoplay.resume();
     announce();
   });
-  // Swiper pauses on hover for mouse pointers only (autoplay.mjs:229-245); follow the same.
+  // Swiper pauses on hover for mouse pointers only (autoplay.mjs:234-250); follow the same.
   const trackHover = (isOver) => (event) => {
     if (event.pointerType !== 'mouse') return;
     hovered = isOver;
@@ -202,9 +202,9 @@ function bindAutoplayControls(swiper, toggle, held) {
   let stoppedByVisitor = false;
 
   // start() emits autoplayStart, not autoplayResume, and leaves autoplay.paused as stop()
-  // found it (autoplay.mjs:156-171). So pause again while focus or the mouse holds the
+  // found it (autoplay.mjs:156-175). So pause again while focus or the mouse holds the
   // carousel, and otherwise clear a stale paused flag, which would make Swiper skip its
-  // hover pause (autoplay.mjs:234).
+  // hover pause (autoplay.mjs:239).
   const startRotation = () => {
     swiper.autoplay.start();
     if (held()) swiper.autoplay.pause();
