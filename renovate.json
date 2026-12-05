@@ -18,5 +18,11 @@
     }
   ],
   "enabledManagers": ["npm", "github-actions"],
-  "rangeStrategy": "update-lockfile"
+  "rangeStrategy": "update-lockfile",
+  "internalChecksFilter": "strict",
+  "osvVulnerabilityAlerts": true,
+  "npm": {
+    "description": "Yarn 4 refuses package versions younger than its npmMinimalAgeGate (default 1d, not overridden in .yarnrc.yml), so a brand-new release breaks yarn.lock. Wait at least that long. Raise this if .yarnrc.yml ever sets a longer gate. Only vulnerability fixes that Renovate finds through OSV skip the wait (vulnerabilityAlerts sets minimumReleaseAge to null), and Yarn may still refuse their yarn.lock until the fix is 1 day old. OSV checks direct dependencies only. Dependabot alerts are off for this repo, so a vulnerable transitive dependency gets no fix PR.",
+    "minimumReleaseAge": "1 day"
+  }
 }
