@@ -16,7 +16,7 @@ const path = require('node:path');
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 
 /** AC-1: the Bootstrap release this sprint installs. */
-const BOOTSTRAP_VERSION = '6.0.0-alpha.1';
+const BOOTSTRAP_VERSION = '6.0.0-alpha.2';
 
 /** AC-1: the Sass transformer that must not be declared. */
 const SASS_TRANSFORMER = '@parcel/transformer-sass';
@@ -61,8 +61,8 @@ function matchingLines(text, pattern) {
     .filter((lineNumber) => lineNumber > 0);
 }
 
-describe('AC-1: Bootstrap 6.0.0-alpha.1 is installed, and no Sass transformer is', () => {
-  test('package.json declares bootstrap 6.0.0-alpha.1 in dependencies', () => {
+describe('AC-1: Bootstrap 6.0.0-alpha.2 is installed, and no Sass transformer is', () => {
+  test('package.json declares bootstrap 6.0.0-alpha.2 in dependencies', () => {
     // Arrange
     const manifest = readJson('package.json');
 
@@ -73,7 +73,7 @@ describe('AC-1: Bootstrap 6.0.0-alpha.1 is installed, and no Sass transformer is
     expect(declared).toBe(BOOTSTRAP_VERSION);
   });
 
-  test('node_modules holds bootstrap 6.0.0-alpha.1', () => {
+  test('node_modules holds bootstrap 6.0.0-alpha.2', () => {
     // Arrange
     const installed = readJson('node_modules', 'bootstrap', 'package.json');
 
