@@ -665,6 +665,18 @@ section {
   margin-bottom: 30px;
 }
 
+/* Bootstrap 6.0.0-alpha.2 spaces .row columns with `gap`, which Muuri's absolutely
+   positioned items ignore. This row keeps the padded gutter: items 1.5rem apart, JS on or off.
+   The row's gx-0 class (index.html) zeroes the gap and Bootstrap's gutter term in the column
+   widths; the padding and negative margin here put the 1.5rem back. */
+.portfolio-container {
+  margin-inline: -0.75rem;
+}
+
+.portfolio-container > .portfolio-item {
+  padding-inline: 0.75rem;
+}
+
 /* Muuri positions the items only once it has initialized; until then, and with
    JS off, they flow in the Bootstrap row. */
 .portfolio-container.muuri {
@@ -1050,23 +1062,19 @@ section {
 }
 
 /*
- * U-1a: Bootstrap 6 keeps a closed .dialog at display: flex (visibility: hidden) for its
- * transitions, and the UA's position: absolute leaves it in the page's scroll height.
- * Fixed, it adds no scroll height; open, the UA's :modal rule fixes it anyway.
- */
-.dialog:not([open]) {
-  position: fixed;
-}
-
-/*
- * U-1b: Bootstrap 6 sets scrollbar-gutter: stable on the root, so hiding the scrollbar
- * under an overlay shifts nothing. The empty gutter is painted with the canvas background,
+ * U-1b: the root keeps scrollbar-gutter: stable (Bootstrap 6.0.0-alpha.2 dropped it for JS
+ * padding that GLightbox does not get), so hiding the scrollbar under an overlay shifts
+ * nothing. The empty gutter is painted with the canvas background,
  * though, and no fixed or top-layer box reaches it (100vw excludes a stable gutter). So
  * while an overlay is open the root background takes the overlay's color: over the
  * browser's white base it composites as the overlay does over the white page. GLightbox's
  * body margin makes up for a scrollbar the stable gutter already replaces, which would
  * shift the page, so it is dropped.
  */
+:root {
+  scrollbar-gutter: stable;
+}
+
 :root.dialog-open {
   background-color: var(--color-dialog-backdrop);
 }
