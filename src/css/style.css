@@ -1196,11 +1196,13 @@ body.gscrollbar-fixer {
   }
 
   /*
-   * Overrides the closed .dialog (visibility, opacity, transform) above .back-to-top.
+   * Overrides the closed .dialog (display, visibility, opacity, transform) above .back-to-top.
+   * Bootstrap 6.0.0-alpha.2 sets display: none on a .dialog without [open].
    * With no showModal() there is no ::backdrop, so a spread shadow dims the page instead.
    */
   #contactModal:target {
     box-shadow: 0 0 0 100vmax var(--color-hero-overlay);
+    display: flex;
     height: fit-content;
     inset: 0;
     max-height: calc(100% - var(--bs-dialog-margin) * 2);
