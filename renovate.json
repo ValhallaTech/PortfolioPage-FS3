@@ -18,5 +18,10 @@
     }
   ],
   "enabledManagers": ["npm", "github-actions"],
-  "rangeStrategy": "update-lockfile"
+  "rangeStrategy": "update-lockfile",
+  "internalChecksFilter": "strict",
+  "npm": {
+    "description": "Yarn 4 refuses package versions younger than its npmMinimalAgeGate (default 1d, not overridden in .yarnrc.yml), so a brand-new release breaks yarn.lock. Wait at least that long. Raise this if .yarnrc.yml ever sets a longer gate. Security updates bypass it.",
+    "minimumReleaseAge": "1 day"
+  }
 }
