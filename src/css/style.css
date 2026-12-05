@@ -666,10 +666,10 @@ section {
 }
 
 /* Bootstrap 6.0.0-alpha.2 spaces .row columns with `gap`, which Muuri's absolutely
-   positioned items ignore. This row keeps the padded gutter: items 1.5rem apart, JS on or off. */
+   positioned items ignore. This row keeps the padded gutter: items 1.5rem apart, JS on or off.
+   The row's gx-0 class (index.html) zeroes the gap and Bootstrap's gutter term in the column
+   widths; the padding and negative margin here put the 1.5rem back. */
 .portfolio-container {
-  /* 0px, not 0: Bootstrap adds it to 100% in calc(), where a unitless 0 is invalid. */
-  --bs-gutter-x: 0px;
   margin-inline: -0.75rem;
 }
 
