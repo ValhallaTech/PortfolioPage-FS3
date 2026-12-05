@@ -189,10 +189,11 @@ test('Layout: the sidebar docks at 1280 px and slides off below it', async ({ pa
   const main = page.locator('#main');
   const hero = page.locator('#hero');
   const footer = page.locator('#footer');
-  // Full-bleed is measured against the root's layout width. Bootstrap 6 sets
-  // `scrollbar-gutter: stable` on <html>, and with a classic scrollbar Chromium then
-  // reports a `documentElement.clientWidth` that includes the gutter (observed on
-  // Windows). Without a classic scrollbar, the two widths are equal.
+  // Full-bleed is measured against the root's layout width. The site CSS sets
+  // `scrollbar-gutter: stable` on <html> (Bootstrap stopped in 6.0.0-alpha.2), and
+  // with a classic scrollbar Chromium then reports a `documentElement.clientWidth`
+  // that includes the gutter (observed on Windows). Without a classic scrollbar,
+  // the two widths are equal.
   const rootWidth = () =>
     page.evaluate(() => document.documentElement.getBoundingClientRect().width);
 
